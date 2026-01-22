@@ -1,8 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Livewire\Volt\Volt;
 
-Route::get('/', function () {
+Route::redirect('/', function () {
     return view('welcome');
 })->name('home');
 
@@ -11,3 +12,12 @@ Route::view('dashboard', 'dashboard')
     ->name('dashboard');
 
 require __DIR__.'/settings.php';
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Volt::route('admin/orders', 'admin.orders')->name('admin.orders');
+});
+
+Route::middleware(['auth', 'user'])->group(function () {
+    Volt::route('orders', 'orders.index')->name('orders.index');
+    Volt::route('orders/create', 'orders.create')->name('orders.create');
+});

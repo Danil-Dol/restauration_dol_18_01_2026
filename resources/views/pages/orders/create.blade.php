@@ -88,7 +88,7 @@ new class extends Component {
                                 <option value="">Выберите способ</option>
                                 <option value="наличными">Наличными</option>
                                 <option value="банковская карта">Банковская карта</option>
-                                <option value="безналичный расчет">Безналичный расчет</option>
+                                <option value="безналичный расчет">Безналичный расчёт</option>
                             </select>
                             @error('payment') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
                         </div>
